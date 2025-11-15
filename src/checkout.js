@@ -1,0 +1,22 @@
+const FEE=2000
+function fmt(v){return 'Rp '+v.toLocaleString('id-ID')}
+function loadCart(){try{return JSON.parse(localStorage.getItem('cartItems')||'[]')}catch{return []}}
+function saveCart(items){localStorage.setItem('cartItems',JSON.stringify(items));document.getElementById('checkout-count').textContent=String(items.reduce((s,i)=>s+i.qty,0))}
+function render(){const items=loadCart();const box=document.getElementById('sum-items');box.innerHTML=items.map(i=>`<div class="sum-item"><h4>${i.name}</h4><div class="line"><span>${fmt(i.price)} × ${i.qty}</span><div class="qty"><button class="dec" data-name="${i.name}">−</button><span class="num">${i.qty}</span><button class="inc" data-name="${i.name}">+</button></div></div><div class="price">${fmt(i.price*i.qty)}</div></div>`).join('');const sub=items.reduce((s,i)=>s+i.price*i.qty,0);document.getElementById('sum-sub').textContent=fmt(sub);document.getElementById('sum-fee').textContent=fmt(items.length?FEE:0);document.getElementById('sum-total').textContent=fmt(sub+(items.length?FEE:0));saveCart(items)}
+function changeQty(name,delta){let items=loadCart();const idx=items.findIndex(i=>i.name===name);if(idx>-1){items[idx].qty=Math.max(0,items[idx].qty+delta);if(items[idx].qty===0){items.splice(idx,1)}localStorage.setItem('cartItems',JSON.stringify(items));render()}}
+document.getElementById('sum-items').addEventListener('click',(e)=>{const t=e.target;if(t.classList.contains('inc')){changeQty(t.getAttribute('data-name'),+1)}else if(t.classList.contains('dec')){changeQty(t.getAttribute('data-name'),-1)}})
+document.getElementById('order-form').addEventListener('submit',async(e)=>{e.preventDefault();const items=loadCart();if(items.length===0){alert('Keranjang kosong');return}const name=document.getElementById('name').value.trim();const email=document.getElementById('email').value.trim();const phone=document.getElementById('phone').value.trim();const type=(document.querySelector('input[name="orderType"]:checked')||{}).value||'dinein';const pay=(document.querySelector('input[name="payment"]:checked')||{}).value||'tunai';const bank=document.getElementById('bank-select')?document.getElementById('bank-select').value:'';const acc=document.getElementById('acc-number')?document.getElementById('acc-number').textContent:'';const notes=document.getElementById('notes').value.trim();const sub=items.reduce((s,i)=>s+i.price*i.qty,0);const total=sub+(items.length?FEE:0);const payload={name,email,phone,orderType:type,payment:pay,bank,account:acc,notes,items,subtotal:sub,fee:items.length?FEE:0,total};try{const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const j=await r.json();if(j&&j.ok){localStorage.removeItem('cartItems');location.href=`success.html?code=${encodeURIComponent(j.code)}`}else{alert('Gagal menyimpan pesanan')}}catch(err){alert('Gagal menyimpan pesanan')}})
+render()
+const paymentRadios=document.querySelectorAll('input[name="payment"]')
+const section=document.getElementById('transfer-section')
+const bankSelect=document.getElementById('bank-select')
+const accBox=document.getElementById('account-box')
+const accLabel=document.getElementById('acc-label')
+const accNumber=document.getElementById('acc-number')
+const copyBtn=document.getElementById('copy-acc')
+const bankData={BCA:'3274567890',BNI:'7890123456',Mandiri:'1112223334',DANA:'081234567890'}
+function makeVA(){const d=new Date();const pad=n=>String(n).padStart(2,'0');return `VA-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`}
+function updateAcc(){const v=bankSelect.value;if(!v){accBox.classList.add('hidden');return}accBox.classList.remove('hidden');if(v==='VA'){accLabel.textContent='Nomor Virtual Account';accNumber.textContent=makeVA()}else{accLabel.textContent='Nomor Rekening';accNumber.textContent=bankData[v]||'-'}}
+paymentRadios.forEach(r=>r.addEventListener('change',()=>{if(r.value==='transfer'&&r.checked){section.classList.remove('hidden')}else if(r.value==='tunai'&&r.checked){section.classList.add('hidden')}}))
+bankSelect.addEventListener('change',updateAcc)
+copyBtn.addEventListener('click',()=>{const v=accNumber.textContent;if(!v||v==='-')return;navigator.clipboard.writeText(v).then(()=>{copyBtn.textContent='Tersalin';setTimeout(()=>copyBtn.textContent='Salin Nomor',1200)})})

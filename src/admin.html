@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Masuk Admin • Kopi Rahasia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html#beranda" class="brand">
+        <span class="logo" aria-hidden="true">☕</span>
+        <span class="brand-text">Kopi Rahasia</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#beranda">Beranda</a>
+        <a href="menu.html">Menu</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container center">
+      <form id="admin-login" class="login-card">
+        <div class="success-icon">☕</div>
+        <h2>Masuk Admin</h2>
+        <div class="field"><label>Email</label><input id="admin-email" type="email" required placeholder="admin@email.com" /></div>
+        <div class="field"><label>Kata Sandi</label><input id="admin-pass" type="password" required placeholder="••••••••" /></div>
+        <button class="btn primary" type="submit">Masuk</button>
+        <div class="center" style="margin-top:8px"><a class="btn" href="index.html">Kembali</a></div>
+      </form>
+    </div>
+  </section>
+
+  <script src="admin.js"></script>
+</body>
+</html>

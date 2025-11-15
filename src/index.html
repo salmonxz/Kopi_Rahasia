@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kopi Rahasia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand">
+        <span class="logo" aria-hidden="true">☕</span>
+        <span class="brand-text">Kopi Rahasia</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#beranda">Beranda</a>
+        <a href="menu.html">Menu</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#kontak">Kontak</a>
+        <a href="admin.html">Admin</a>
+        <a class="btn primary" href="menu.html">Pesan Sekarang</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="title">Kopi Rahasia</h1>
+          <h2 class="subtitle">Rasakan Rahasia di Setiap Tegukan 🌀</h2>
+          <p>Temukan pengalaman kopi autentik dengan biji pilihan, dipanggang sempurna dan disajikan dengan kasih sayang. Setiap cangkir adalah cerita tentang dedikasi kami pada kualitas terbaik.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="menu.html">Pesan Sekarang</a>
+            <a class="btn" href="menu.html">Lihat Menu</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-card">
+            <svg width="120" height="120" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 8h10a0 0 0 0 1 0 0v6a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V8z" stroke="#fff" stroke-width="1.5" fill="rgba(255,255,255,0.15)"/>
+              <path d="M16 10h2a2 2 0 0 1 0 4h-2" stroke="#fff" stroke-width="1.5"/>
+              <circle cx="8" cy="5" r="1" fill="#fff"/>
+              <circle cx="12" cy="4" r="1" fill="#fff"/>
+              <circle cx="16" cy="5" r="1" fill="#fff"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h3>Menu Kopi Favorit</h3>
+          <p>Nikmati pilihan kopi terbaik dengan harga yang menggugah selera</p>
+          <a class="btn" href="menu.html">Lihat Semua Menu</a>
+        </div>
+
+        <div class="cards-grid" id="menu-grid">
+          <article class="card" data-name="Cappuccino" data-category="kopi">
+            <div class="card-media"></div>
+            <span class="chip">Kopi</span>
+            <h4>Cappuccino</h4>
+            <p>Espresso dengan steamed milk dan foam</p>
+            <div class="price">Rp 27.000</div>
+          </article>
+          <article class="card" data-name="Latte" data-category="kopi">
+            <div class="card-media"></div>
+            <span class="chip">Kopi</span>
+            <h4>Latte</h4>
+            <p>Espresso dengan susu dan sedikit foam</p>
+            <div class="price">Rp 27.000</div>
+          </article>
+          <article class="card" data-name="Americano" data-category="kopi">
+            <div class="card-media"></div>
+            <span class="chip">Kopi</span>
+            <h4>Americano</h4>
+            <p>Espresso dengan air panas</p>
+            <div class="price">Rp 20.000</div>
+          </article>
+          <article class="card" data-name="Mocha" data-category="kopi">
+            <div class="card-media"></div>
+            <span class="chip">Kopi</span>
+            <h4>Mocha</h4>
+            <p>Espresso dengan coklat dan steamed milk</p>
+            <div class="price">Rp 28.000</div>
+          </article>
+          <article class="card" data-name="Es Kopi Susu" data-category="kopi">
+            <div class="card-media"></div>
+            <span class="chip">Kopi</span>
+            <h4>Es Kopi Susu</h4>
+            <p>Kopi tradisional dengan susu manis</p>
+            <div class="price">Rp 22.000</div>
+          </article>
+          <article class="card" data-name="Croissant" data-category="makanan">
+            <div class="card-media"></div>
+            <span class="chip alt">Makanan</span>
+            <h4>Croissant</h4>
+            <p>Pastry buttery dari Prancis</p>
+            <div class="price">Rp 18.000</div>
+          </article>
+          <article class="card" data-name="Caramel Macchiato" data-category="kopi">
+            <div class="card-media"></div>
+            <span class="chip">Kopi</span>
+            <h4>Caramel Macchiato</h4>
+            <p>Espresso, susu, dan karamel</p>
+            <div class="price">Rp 30.000</div>
+          </article>
+          <article class="card" data-name="Cold Brew" data-category="kopi">
+            <div class="card-media"></div>
+            <span class="chip">Kopi</span>
+            <h4>Cold Brew</h4>
+            <p>Kopi seduhan dingin yang halus</p>
+            <div class="price">Rp 24.000</div>
+          </article>
+        </div>
+        <div class="center">
+          <a class="btn primary" id="menu-lengkap" href="menu.html">Lihat Menu Lengkap (8 items)</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="kategori" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h3>Temukan Menu Favorit Anda</h3>
+          <p>Cari produk atau pilih kategori yang Anda inginkan</p>
+        </div>
+        <div class="searchbar">
+          <input id="search" type="text" placeholder="Cari kopi, makanan, atau minuman..." />
+        </div>
+        <div class="features">
+          <div class="feature">
+            <div class="icon gold">☕</div>
+            <h4>Kopi Premium</h4>
+            <p>Berbagai pilihan kopi dari biji pilihan</p>
+            <a class="btn small" data-filter="kopi" href="menu.html?category=kopi">Lihat Menu</a>
+          </div>
+          <div class="feature">
+            <div class="icon blue">🧊</div>
+            <h4>Non-Kopi</h4>
+            <p>Minuman segar dan menyehatkan</p>
+            <a class="btn small" data-filter="nonkopi" href="menu.html?category=nonkopi">Lihat Menu</a>
+          </div>
+          <div class="feature">
+            <div class="icon green">🥐</div>
+            <h4>Makanan</h4>
+            <p>Makanan pendamping yang lezat</p>
+            <a class="btn small" data-filter="makanan" href="menu.html?category=makanan">Lihat Menu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft">
+      <div class="container trio">
+        <div class="info">
+          <div class="icon gold">☕</div>
+          <h4>Kopi Premium</h4>
+          <p>100% biji kopi pilihan dari perkebunan terbaik Indonesia</p>
+        </div>
+        <div class="info">
+          <div class="icon gold">📅</div>
+          <h4>Buka Setiap Hari</h4>
+          <p>Senin - Minggu, 06:00 - 22:00 WIB</p>
+        </div>
+        <div class="info">
+          <div class="icon gold">📍</div>
+          <h4>Lokasi Strategis</h4>
+          <p>Mudah dijangkau, nyaman untuk bersantai</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang" class="section">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <h3>Tentang Kopi Rahasia</h3>
+          <p>Sejak 2020, kami telah berkomitmen untuk menyajikan kopi terbaik dengan sentuhan kehangatan dan kebersamaan.</p>
+          <h4>Filosofi Kami</h4>
+          <p>Kami percaya bahwa secangkir kopi yang baik adalah awal dari hari yang baik. Setiap biji kopi yang kami pilih melalui proses ketat untuk memastikan kualitas terbaik sampai ke tangan Anda.</p>
+          <p>Dengan metode pemanggangan tradisional dan modern, kami menciptakan profil rasa yang unik dan seimbang yang akan memanjakan lidah Anda.</p>
+          <a class="btn" href="#kontak">Pelajari Lebih Lanjut</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="big">50+</div><div>Menu Variasi</div></div>
+          <div class="stat"><div class="big">1000+</div><div>Pelanggan Setia</div></div>
+          <div class="stat"><div class="big">4.9</div><div>Rating Google</div></div>
+          <div class="stat"><div class="big">3</div><div>Tahun Pengalaman</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak" class="section soft">
+      <div class="container">
+        <h3>Kunjungi Kami</h3>
+        <p>Kami selalu senang menyambut Anda di kafe kami</p>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="icon gold">📍</div>
+            <h4>Alamat</h4>
+            <p>Jl. Percetakan Negara IX No.11 Rawasari<br />Kec. Cemp. Putih, Kota Jakarta Pusat<br />Ibukota Jakarta 10570</p>
+          </div>
+          <div class="contact-card">
+            <div class="icon gold">📞</div>
+            <h4>Kontak</h4>
+            <p>Telepon: (021) 123-4567<br />WhatsApp: 0812-3456-7890</p>
+          </div>
+          <div class="contact-card">
+            <div class="icon gold">⏰</div>
+            <h4>Jam Buka</h4>
+            <p>Senin - Jumat: 06:00 - 22:00<br />Sabtu - Minggu: 07:00 - 23:00</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">☕</span>
+        <span class="brand-text">Kopi Rahasia</span>
+      </div>
+      <div class="copyright">© 2024 Kopi Rahasia. Hak Cipta Dilindungi.</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

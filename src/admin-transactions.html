@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Riwayat Transaksi • Kopi Rahasia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:," />
+  <meta name="robots" content="noindex" />
+  <style>
+    .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .range-actions{display:flex;gap:10px;align-items:center}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+    .metric{background:#fffef6;border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center}
+    .metric .val{font-weight:800;color:#5a311f}
+    .panel{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px}
+    .grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-bottom:12px}
+    .trend-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f3e2c5}
+    .bar{height:8px;background:#f9d59a;border-radius:8px}
+    .top-list .item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f3e2c5}
+    .recent .tx{background:#fffef6;border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px}
+    .status-badge{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;border:1px solid #f1d9a8;background:#fff3cf;color:#a56a12;font-weight:600;font-size:.8rem}
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="brand"><span class="logo">☕</span><span class="brand-text">Kopi Rahasia</span></div>
+      <nav>
+        <a href="admin-dashboard.html">Dashboard</a>
+        <a href="admin-products.html">Produk</a>
+        <a href="admin-orders.html">Pesanan</a>
+        <a class="active" href="admin-transactions.html">Transaksi</a>
+      </nav>
+    </aside>
+    <main class="admin-main">
+      <header class="admin-top">
+        <div class="admin-title">Riwayat Transaksi</div>
+        <div class="range-actions">
+          <select id="range">
+            <option value="7">7 Hari</option>
+            <option value="30">30 Hari</option>
+          </select>
+          <button class="btn" id="export">Export</button>
+          <a class="btn outline" href="index.html">Lihat Toko</a>
+        </div>
+      </header>
+      <div class="section-block">
+        <div class="toolbar">
+          <div><strong id="period-title">Laporan 7 Hari Terakhir</strong><div id="period-range" style="color:#7a6a61"></div></div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div>Total Pesanan</div><div class="val" id="m-count">0</div></div>
+          <div class="metric"><div>Total Pendapatan</div><div class="val" id="m-revenue">Rp 0</div></div>
+          <div class="metric"><div>Pelanggan Unik</div><div class="val" id="m-customers">0</div></div>
+          <div class="metric"><div>Rata-rata Nilai</div><div class="val" id="m-avg">Rp 0</div></div>
+        </div>
+        <div class="grid2">
+          <div class="panel">
+            <strong>Tren Penjualan Harian</strong>
+            <div id="trend"></div>
+          </div>
+          <div class="panel top-list">
+            <strong>Produk Terlaris</strong>
+            <div id="top"></div>
+          </div>
+        </div>
+        <div class="panel recent">
+          <strong>Transaksi Terbaru</strong>
+          <div id="recent"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="admin-transactions.js"></script>
+</body>
+</html>
