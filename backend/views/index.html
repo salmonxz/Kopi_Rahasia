@@ -7,22 +7,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#beranda" class="brand">
-        <span class="logo" aria-hidden="true">☕</span>
+      <a href="/#beranda" class="brand">
+        <span class="logo" aria-hidden="true"></span>
         <span class="brand-text">Kopi Rahasia</span>
       </a>
       <nav class="nav-links">
-        <a href="#beranda">Beranda</a>
-        <a href="menu.html">Menu</a>
-        <a href="#tentang">Tentang</a>
-        <a href="#kontak">Kontak</a>
-        <a href="admin.html">Admin</a>
-        <a class="btn primary" href="menu.html">Pesan Sekarang</a>
+        <a href="/#beranda">Beranda</a>
+        <a href="/menu">Menu</a>
+        <a href="/#tentang">Tentang</a>
+        <a href="/#kontak">Kontak</a>
+        <a href="/orders">Pesanan Saya</a>
+        <a href="/admin">Admin</a>
+        <a class="btn primary" href="/menu">Pesan Sekarang</a>
       </nav>
     </div>
   </header>
@@ -35,8 +36,8 @@
           <h2 class="subtitle">Rasakan Rahasia di Setiap Tegukan 🌀</h2>
           <p>Temukan pengalaman kopi autentik dengan biji pilihan, dipanggang sempurna dan disajikan dengan kasih sayang. Setiap cangkir adalah cerita tentang dedikasi kami pada kualitas terbaik.</p>
           <div class="hero-actions">
-            <a class="btn primary" href="menu.html">Pesan Sekarang</a>
-            <a class="btn" href="menu.html">Lihat Menu</a>
+            <a class="btn primary" href="/menu">Pesan Sekarang</a>
+            <a class="btn" href="/menu">Lihat Menu</a>
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
@@ -49,78 +50,6 @@
               <circle cx="16" cy="5" r="1" fill="#fff"/>
             </svg>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="menu" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h3>Menu Kopi Favorit</h3>
-          <p>Nikmati pilihan kopi terbaik dengan harga yang menggugah selera</p>
-          <a class="btn" href="menu.html">Lihat Semua Menu</a>
-        </div>
-
-        <div class="cards-grid" id="menu-grid">
-          <article class="card" data-name="Cappuccino" data-category="kopi">
-            <div class="card-media"></div>
-            <span class="chip">Kopi</span>
-            <h4>Cappuccino</h4>
-            <p>Espresso dengan steamed milk dan foam</p>
-            <div class="price">Rp 27.000</div>
-          </article>
-          <article class="card" data-name="Latte" data-category="kopi">
-            <div class="card-media"></div>
-            <span class="chip">Kopi</span>
-            <h4>Latte</h4>
-            <p>Espresso dengan susu dan sedikit foam</p>
-            <div class="price">Rp 27.000</div>
-          </article>
-          <article class="card" data-name="Americano" data-category="kopi">
-            <div class="card-media"></div>
-            <span class="chip">Kopi</span>
-            <h4>Americano</h4>
-            <p>Espresso dengan air panas</p>
-            <div class="price">Rp 20.000</div>
-          </article>
-          <article class="card" data-name="Mocha" data-category="kopi">
-            <div class="card-media"></div>
-            <span class="chip">Kopi</span>
-            <h4>Mocha</h4>
-            <p>Espresso dengan coklat dan steamed milk</p>
-            <div class="price">Rp 28.000</div>
-          </article>
-          <article class="card" data-name="Es Kopi Susu" data-category="kopi">
-            <div class="card-media"></div>
-            <span class="chip">Kopi</span>
-            <h4>Es Kopi Susu</h4>
-            <p>Kopi tradisional dengan susu manis</p>
-            <div class="price">Rp 22.000</div>
-          </article>
-          <article class="card" data-name="Croissant" data-category="makanan">
-            <div class="card-media"></div>
-            <span class="chip alt">Makanan</span>
-            <h4>Croissant</h4>
-            <p>Pastry buttery dari Prancis</p>
-            <div class="price">Rp 18.000</div>
-          </article>
-          <article class="card" data-name="Caramel Macchiato" data-category="kopi">
-            <div class="card-media"></div>
-            <span class="chip">Kopi</span>
-            <h4>Caramel Macchiato</h4>
-            <p>Espresso, susu, dan karamel</p>
-            <div class="price">Rp 30.000</div>
-          </article>
-          <article class="card" data-name="Cold Brew" data-category="kopi">
-            <div class="card-media"></div>
-            <span class="chip">Kopi</span>
-            <h4>Cold Brew</h4>
-            <p>Kopi seduhan dingin yang halus</p>
-            <div class="price">Rp 24.000</div>
-          </article>
-        </div>
-        <div class="center">
-          <a class="btn primary" id="menu-lengkap" href="menu.html">Lihat Menu Lengkap (8 items)</a>
         </div>
       </div>
     </section>
@@ -139,19 +68,19 @@
             <div class="icon gold">☕</div>
             <h4>Kopi Premium</h4>
             <p>Berbagai pilihan kopi dari biji pilihan</p>
-            <a class="btn small" data-filter="kopi" href="menu.html?category=kopi">Lihat Menu</a>
+            <a class="btn small" data-filter="kopi" href="/menu?category=kopi">Lihat Menu</a>
           </div>
           <div class="feature">
             <div class="icon blue">🧊</div>
             <h4>Non-Kopi</h4>
             <p>Minuman segar dan menyehatkan</p>
-            <a class="btn small" data-filter="nonkopi" href="menu.html?category=nonkopi">Lihat Menu</a>
+            <a class="btn small" data-filter="nonkopi" href="/menu?category=nonkopi">Lihat Menu</a>
           </div>
           <div class="feature">
             <div class="icon green">🥐</div>
             <h4>Makanan</h4>
             <p>Makanan pendamping yang lezat</p>
-            <a class="btn small" data-filter="makanan" href="menu.html?category=makanan">Lihat Menu</a>
+            <a class="btn small" data-filter="makanan" href="/menu?category=makanan">Lihat Menu</a>
           </div>
         </div>
       </div>
@@ -225,13 +154,13 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="brand">
-        <span class="logo" aria-hidden="true">☕</span>
+        <span class="logo" aria-hidden="true"></span>
         <span class="brand-text">Kopi Rahasia</span>
       </div>
       <div class="copyright">© 2024 Kopi Rahasia. Hak Cipta Dilindungi.</div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="/js/script.js"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/css/style.css" />
   <link rel="icon" href="data:," />
   <meta name="robots" content="noindex" />
   <style>
@@ -40,16 +40,16 @@
     <aside class="admin-sidebar">
       <div class="brand"><span class="logo">☕</span><span class="brand-text">Kopi Rahasia</span></div>
       <nav>
-        <a href="admin-dashboard.html">Dashboard</a>
-        <a href="admin-products.html">Produk</a>
-        <a class="active" href="admin-orders.html">Pesanan</a>
-        <a href="admin-transactions.html">Transaksi</a>
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/products">Produk</a>
+        <a class="active" href="/admin/orders">Pesanan</a>
+        <a href="/admin/transactions">Transaksi</a>
       </nav>
     </aside>
     <main class="admin-main">
       <header class="admin-top">
         <div class="admin-title">Manajemen Pesanan</div>
-        <a class="btn outline" href="index.html">Lihat Toko</a>
+        <a class="btn outline" href="/">Lihat Toko</a>
       </header>
       <div class="section-block">
         <div class="orders-toolbar">
@@ -86,15 +86,17 @@
             </div>
           </div>
         </div>
-        <div class="detail-title">Informasi Pelanggan</div>
-        <div class="info-box">
-          <div id="om-name"></div>
-          <div id="om-email"></div>
-          <div id="om-phone"></div>
-          <div id="om-type"></div>
-        </div>
-        <div class="detail-title">Item Pesanan</div>
-        <div id="om-items" class="items-box"></div>
+      <div class="detail-title">Informasi Pelanggan</div>
+      <div class="info-box">
+        <div id="om-name"></div>
+        <div id="om-email"></div>
+        <div id="om-phone"></div>
+        <div id="om-type"></div>
+      </div>
+      <div class="detail-title">Catatan</div>
+      <div id="om-notes" class="info-box"></div>
+      <div class="detail-title">Item Pesanan</div>
+      <div id="om-items" class="items-box"></div>
       </div>
       <div class="modal-footer">
         <button class="btn" id="om-cancel">Tutup</button>
@@ -102,6 +104,6 @@
       </div>
     </div>
   </div>
-  <script src="admin-orders.js"></script>
+  <script src="/js/admin-orders.js"></script>
 </body>
 </html>

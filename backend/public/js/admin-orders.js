@@ -1,6 +1,6 @@
 function fmt(v){return 'Rp '+Number(v||0).toLocaleString('id-ID')}
 const token=localStorage.getItem('adminToken')||''
-if(!token){location.href='admin.html'}
+if(!token){location.href='/admin'}
 const list=document.getElementById('orders')
 const select=document.getElementById('order-status')
 
@@ -33,7 +33,7 @@ function cardHTML(o){return `
 
 function render(listData){list.innerHTML=listData.map(cardHTML).join('')}
 
-async function load(){try{const url=new URL('/api/orders',location.origin);const val=select.value; if(val!=='all'){url.searchParams.set('status',val)}const r=await fetch(url.toString(),{headers:{Authorization:'Bearer '+token}});if(r.status===401){localStorage.removeItem('adminToken');location.href='admin.html';return}const data=await r.json();if(Array.isArray(data)&&data.length>0){render(data)}else{list.innerHTML='<div class="info-box">Tidak ada pesanan</div>'}}catch{list.innerHTML='<div class="info-box">Tidak ada pesanan</div>'}}
+async function load(){try{const url=new URL('/api/orders',location.origin);const val=select.value; if(val!=='all'){url.searchParams.set('status',val)}const r=await fetch(url.toString(),{headers:{Authorization:'Bearer '+token}});if(r.status===401){localStorage.removeItem('adminToken');location.href='/admin';return}const data=await r.json();if(Array.isArray(data)&&data.length>0){render(data)}else{list.innerHTML='<div class="info-box">Tidak ada pesanan</div>'}}catch{list.innerHTML='<div class="info-box">Tidak ada pesanan</div>'}}
 
 const modal=document.getElementById('order-modal')
 const omClose=document.getElementById('om-close')
@@ -67,15 +67,16 @@ list.addEventListener('click',async(e)=>{
     document.getElementById('om-type').textContent=type
     const idVal=card.getAttribute('data-id')
     omConfirm.setAttribute('data-id',idVal)
-    const r=await fetch('/api/orders',{headers:{Authorization:'Bearer '+token}});if(r.status===401){localStorage.removeItem('adminToken');location.href='admin.html';return}
+    const r=await fetch('/api/orders',{headers:{Authorization:'Bearer '+token}});if(r.status===401){localStorage.removeItem('adminToken');location.href='/admin';return}
     const all=await r.json();const o=all.find(x=>String(x._id)===String(idVal))||{}
     const items=o.items||[]
     const box=document.getElementById('om-items')
     box.innerHTML=items.map(i=>`<div class="item-row"><div><div class="item-name">${i.name}</div><div class="item-sub">${i.qty} × ${fmt(i.price)}</div></div><div>${fmt(i.price)}</div></div>`).join('')
+    document.getElementById('om-notes').textContent=(o.notes||'').trim()?o.notes:'-' 
     openModal()
   }else if(t.getAttribute('data-act')==='print'){
     const idVal=card.getAttribute('data-id')
-    const r=await fetch('/api/orders',{headers:{Authorization:'Bearer '+token}});if(r.status===401){localStorage.removeItem('adminToken');location.href='admin.html';return}
+    const r=await fetch('/api/orders',{headers:{Authorization:'Bearer '+token}});if(r.status===401){localStorage.removeItem('adminToken');location.href='/admin';return}
     const all=await r.json();const order=all.find(x=>String(x._id)===String(idVal))||{}
     const code=order.code||''
     const name=order.name||'-'
@@ -98,6 +99,6 @@ omClose.addEventListener('click',closeModal)
 omCancel.addEventListener('click',closeModal)
 omConfirm.addEventListener('click',async()=>{const id=omConfirm.getAttribute('data-id');if(id){await updateStatus(id,'confirmed');closeModal()}})
 
-async function updateStatus(id,status){try{const r=await fetch('/api/orders/'+id+'/status',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({status})});if(r.status===401){localStorage.removeItem('adminToken');location.href='admin.html';return}const j=await r.json();if(j&&j.ok){await load()}else{alert('Gagal update status')}}catch{alert('Gagal update status')}}
+async function updateStatus(id,status){try{const r=await fetch('/api/orders/'+id+'/status',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({status})});if(r.status===401){localStorage.removeItem('adminToken');location.href='/admin';return}const j=await r.json();if(j&&j.ok){await load()}else{alert('Gagal update status')}}catch{alert('Gagal update status')}}
 
 load()
