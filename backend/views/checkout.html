@@ -19,7 +19,7 @@
       <nav class="nav-links">
         <a href="/#beranda">Beranda</a>
         <a href="/menu">Menu</a>
-        <a href="/orders">Pesanan Saya</a>
+        <a href="/pesanan">Pesanan Saya</a>
         <a class="btn" href="#">Item <span class="badge" id="checkout-count">0</span></a>
       </nav>
     </div>
@@ -77,12 +77,18 @@
       </form>
 
       <aside class="summary">
-        <h3>Ringkasan Pesanan</h3>
-        <div id="sum-items"></div>
-        <div class="sum-footer">
-          <div class="row"><span>Subtotal</span><strong id="sum-sub">Rp 0</strong></div>
-          <div class="row"><span>Biaya layanan</span><strong id="sum-fee">Rp 0</strong></div>
-          <div class="row total"><span>Total</span><strong id="sum-total">Rp 0</strong></div>
+        <div class="summary-card">
+          <div class="summary-head">
+            <h3>Ringkasan Pesanan</h3>
+            <div class="chip" id="sum-count">0 item</div>
+          </div>
+          <div id="sum-items" class="sum-items"></div>
+          <div class="sum-footer">
+            <div class="row"><span>Subtotal</span><strong id="sum-sub">Rp 0</strong></div>
+            <div class="row"><span>Biaya layanan</span><strong id="sum-fee">Rp 0</strong></div>
+            <div class="row total"><span>Total</span><strong id="sum-total">Rp 0</strong></div>
+          </div>
+          <div class="sum-note">Harga termasuk biaya layanan. Mohon periksa kembali pesanan Anda.</div>
         </div>
       </aside>
     </div>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pesanan Saya • Kopi Rahasia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/#beranda" class="brand">
+        <span class="logo" aria-hidden="true">☕</span>
+        <span class="brand-text">Kopi Rahasia</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/#beranda">Beranda</a>
+        <a href="/menu">Menu</a>
+        <a href="/checkout">Checkout</a>
+        <a href="/pesanan" class="active">Pesanan Saya</a>
+        <a href="/admin">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="menu-hero">
+    <div class="container">
+      <h2>Pesanan Saya</h2>
+      <p>Lihat status dan detail pesanan Anda</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="card-form">
+        <div class="input-row">
+          <input id="search-email" placeholder="Masukkan email untuk melihat pesanan" />
+          <button class="btn primary" id="confirm" disabled>Konfirmasi</button>
+        </div>
+      </div>
+
+      <div id="orders-list" class="order-list"></div>
+      <div id="empty" class="center hidden"><p>Masukkan email lalu tekan Konfirmasi</p></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">☕</span>
+        <span class="brand-text">Kopi Rahasia</span>
+      </div>
+      <div class="copyright">© 2024 Kopi Rahasia. Hak Cipta Dilindungi.</div>
+    </div>
+  </footer>
+
+  <script src="/js/pesanan.js"></script>
+</body>
+</html>

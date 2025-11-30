@@ -72,7 +72,6 @@ list.addEventListener('click',async(e)=>{
     const items=o.items||[]
     const box=document.getElementById('om-items')
     box.innerHTML=items.map(i=>`<div class="item-row"><div><div class="item-name">${i.name}</div><div class="item-sub">${i.qty} × ${fmt(i.price)}</div></div><div>${fmt(i.price)}</div></div>`).join('')
-    document.getElementById('om-notes').textContent=(o.notes||'').trim()?o.notes:'-' 
     openModal()
   }else if(t.getAttribute('data-act')==='print'){
     const idVal=card.getAttribute('data-id')

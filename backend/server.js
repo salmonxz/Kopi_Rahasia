@@ -58,7 +58,7 @@ app.post('/api/orders',async(req,res)=>{
 app.post('/api/admin/login',async(req,res)=>{const {email,password}=req.body||{};const u=await User.findOne({email});if(!u){return res.status(401).json({ok:false})}const ok=await bcrypt.compare(password,u.passwordHash);if(!ok){return res.status(401).json({ok:false})}const token=jwt.sign({uid:String(u._id),role:u.role,email:u.email},secret,{expiresIn:'2h'});res.json({ok:true,token})})
 function maybeAuth(req,res,next){const h=req.headers.authorization||'';const t=h.startsWith('Bearer ')?h.slice(7):'';try{const p=jwt.verify(t,secret);req.user=p}catch(e){}next()}
 function auth(req,res,next){const h=req.headers.authorization||'';const t=h.startsWith('Bearer ')?h.slice(7):'';try{const p=jwt.verify(t,secret);req.user=p;next()}catch(e){res.status(401).json({ok:false})}}
-app.get('/api/orders',maybeAuth,async(req,res)=>{const lim=Number(req.query.limit||'50');const q={};const status=(req.query.status||'').toLowerCase();if(status&&['pending','confirmed','cancelled'].includes(status)){q.status=status}const email=(req.query.email||'').trim();if(email){q.email=email}const count=await Order.countDocuments();if(count===0){await Order.insertMany(sampleOrders)}const list=await Order.find(q).sort({createdAt:-1}).limit(lim);res.json(list)})
+app.get('/api/orders',maybeAuth,async(req,res)=>{const lim=Number(req.query.limit||'50');const q={};const status=(req.query.status||'').toLowerCase();if(status&&['pending','confirmed','cancelled'].includes(status)){q.status=status}const count=await Order.countDocuments();if(count===0){await Order.insertMany(sampleOrders)}const list=await Order.find(q).sort({createdAt:-1}).limit(lim);res.json(list)})
 app.get('/api/admin/metrics',auth,async(req,res)=>{const s=new Date();s.setHours(0,0,0,0);const e=new Date();const today=await Order.find({createdAt:{$gte:s,$lte:e}});const ordersToday=today.length;const itemsToday=today.reduce((a,o)=>a+o.items.reduce((x,i)=>x+i.qty,0),0);const revenueToday=today.reduce((a,o)=>a+o.total,0);const customers=await Order.distinct('email');const productsCount=await Product.countDocuments();const pending=await Order.countDocuments({status:'pending'});res.json({ordersToday,itemsToday,revenueToday,customers:customers.length,productsCount,pending})})
 app.put('/api/orders/:id/status',auth,async(req,res)=>{try{const id=req.params.id;if(!mongoose.Types.ObjectId.isValid(id)){return res.status(404).json({ok:false})}const status=(req.body&&req.body.status||'').toLowerCase();if(!['pending','confirmed','cancelled'].includes(status)){return res.status(400).json({ok:false,error:'invalid_status'})}const doc=await Order.findByIdAndUpdate(id,{status},{new:true});if(!doc){return res.status(404).json({ok:false})}res.json({ok:true})}catch(e){res.status(400).json({ok:false})}})
 app.post('/api/upload',auth,upload.single('file'),(req,res)=>{if(!req.file){return res.status(400).json({ok:false})}const url='/uploads/'+req.file.filename;res.json({ok:true,url})})
@@ -68,6 +68,4 @@ app.use('/uploads',express.static(uploadDir))
 const viewRoutes=require('./src/routes/viewRoutes')
 app.use('/',viewRoutes)
 const port=process.env.PORT||4000
-app.listen(port,()=>{
-  console.log(`Server running at http://localhost:${port}/`)
-})
+app.listen(port)
