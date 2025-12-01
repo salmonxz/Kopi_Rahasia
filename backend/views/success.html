@@ -10,23 +10,63 @@
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
-  <section class="section">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/#beranda" class="brand">
+        <span class="logo" aria-hidden="true">☕</span>
+        <span class="brand-text">Kopi Rahasia</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/#beranda">Beranda</a>
+        <a href="/menu">Menu</a>
+        <a href="/orders">Pesanan Saya</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="success-section">
     <div class="container center">
       <div class="success-card">
-        <div class="success-icon">☕</div>
+        <div class="success-animation">
+          <div class="success-icon-wrapper">
+            <div class="success-icon">✓</div>
+            <div class="success-circle"></div>
+          </div>
+        </div>
         <h2>Pesanan Berhasil!</h2>
-        <p>Terima kasih telah memesan di Kopi Rahasia</p>
+        <p class="success-message">Terima kasih telah memesan di Kopi Rahasia</p>
         <div class="code-box">
-          <div>Nomor Pesanan:</div>
+          <div class="code-label">Nomor Pesanan:</div>
           <div class="code" id="order-code">-</div>
         </div>
+        <div class="success-info">
+          <div class="info-item">
+            <span class="info-icon">📧</span>
+            <span>Konfirmasi pesanan akan dikirim ke email Anda</span>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">⏰</span>
+            <span>Pesanan Anda sedang diproses</span>
+          </div>
+        </div>
         <div class="actions">
-          <a class="btn primary" href="/">Kembali ke Beranda</a>
+          <a class="btn primary" href="/#beranda">Kembali ke Beranda</a>
           <a class="btn" href="/menu">Pesan Lagi</a>
         </div>
       </div>
     </div>
   </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">☕</span>
+        <span class="brand-text">Kopi Rahasia</span>
+      </div>
+      <div class="copyright">© 2024 Kopi Rahasia. Hak Cipta Dilindungi.</div>
+    </div>
+  </footer>
+
   <script>
     const p=new URLSearchParams(location.search);const code=p.get('code');if(code){document.getElementById('order-code').textContent=code}
   </script>

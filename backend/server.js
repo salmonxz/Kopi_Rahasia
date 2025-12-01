@@ -22,6 +22,8 @@ const OrderSchema=new mongoose.Schema({
   subtotal:Number,fee:Number,total:Number,status:{type:String,default:'pending'}
 },{timestamps:true})
 const Order=mongoose.model('Order',OrderSchema)
+const SettingSchema=new mongoose.Schema({key:{type:String,unique:true},value:String},{timestamps:true})
+const Setting=mongoose.model('Setting',SettingSchema)
 const uri=process.env.MONGODB_URI
 async function ensureAdmin(){const email='adminkopras@gmail.com';const pass='adminkopras24';const role='admin';const u=await User.findOne({email});if(!u){const hash=await bcrypt.hash(pass,10);await User.create({email,passwordHash:hash,role})}}
 if(uri){mongoose.connect(uri).then(ensureAdmin)}
@@ -59,9 +61,12 @@ app.post('/api/admin/login',async(req,res)=>{const {email,password}=req.body||{}
 function maybeAuth(req,res,next){const h=req.headers.authorization||'';const t=h.startsWith('Bearer ')?h.slice(7):'';try{const p=jwt.verify(t,secret);req.user=p}catch(e){}next()}
 function auth(req,res,next){const h=req.headers.authorization||'';const t=h.startsWith('Bearer ')?h.slice(7):'';try{const p=jwt.verify(t,secret);req.user=p;next()}catch(e){res.status(401).json({ok:false})}}
 app.get('/api/orders',maybeAuth,async(req,res)=>{const lim=Number(req.query.limit||'50');const q={};const status=(req.query.status||'').toLowerCase();if(status&&['pending','confirmed','cancelled'].includes(status)){q.status=status}const count=await Order.countDocuments();if(count===0){await Order.insertMany(sampleOrders)}const list=await Order.find(q).sort({createdAt:-1}).limit(lim);res.json(list)})
+app.get('/api/orders/by-email',async(req,res)=>{try{const email=(req.query.email||'').trim().toLowerCase();if(!email){return res.status(400).json({ok:false,error:'email_required'})}const count=await Order.countDocuments();if(count===0){await Order.insertMany(sampleOrders)}const list=await Order.find({$expr:{$eq:[{$toLower:'$email'},email]}}).sort({createdAt:-1});res.json(list)}catch(e){res.status(400).json({ok:false,error:'server_error'})}})
 app.get('/api/admin/metrics',auth,async(req,res)=>{const s=new Date();s.setHours(0,0,0,0);const e=new Date();const today=await Order.find({createdAt:{$gte:s,$lte:e}});const ordersToday=today.length;const itemsToday=today.reduce((a,o)=>a+o.items.reduce((x,i)=>x+i.qty,0),0);const revenueToday=today.reduce((a,o)=>a+o.total,0);const customers=await Order.distinct('email');const productsCount=await Product.countDocuments();const pending=await Order.countDocuments({status:'pending'});res.json({ordersToday,itemsToday,revenueToday,customers:customers.length,productsCount,pending})})
 app.put('/api/orders/:id/status',auth,async(req,res)=>{try{const id=req.params.id;if(!mongoose.Types.ObjectId.isValid(id)){return res.status(404).json({ok:false})}const status=(req.body&&req.body.status||'').toLowerCase();if(!['pending','confirmed','cancelled'].includes(status)){return res.status(400).json({ok:false,error:'invalid_status'})}const doc=await Order.findByIdAndUpdate(id,{status},{new:true});if(!doc){return res.status(404).json({ok:false})}res.json({ok:true})}catch(e){res.status(400).json({ok:false})}})
 app.post('/api/upload',auth,upload.single('file'),(req,res)=>{if(!req.file){return res.status(400).json({ok:false})}const url='/uploads/'+req.file.filename;res.json({ok:true,url})})
+app.get('/api/settings/:key',async(req,res)=>{try{const doc=await Setting.findOne({key:req.params.key});res.json({ok:true,value:doc?doc.value:null})}catch(e){res.status(400).json({ok:false})}})
+app.put('/api/settings/:key',auth,async(req,res)=>{try{const key=req.params.key;const value=req.body.value||'';await Setting.findOneAndUpdate({key},{value},{upsert:true,new:true});res.json({ok:true})}catch(e){res.status(400).json({ok:false})}})
 const publicDir=path.join(__dirname,'public')
 app.use(express.static(publicDir))
 app.use('/uploads',express.static(uploadDir))

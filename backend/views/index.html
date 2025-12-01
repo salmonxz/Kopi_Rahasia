@@ -13,7 +13,7 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#beranda" class="brand">
-        <span class="logo" aria-hidden="true"></span>
+        <span class="logo" aria-hidden="true">☕</span>
         <span class="brand-text">Kopi Rahasia</span>
       </a>
       <nav class="nav-links">
@@ -21,7 +21,7 @@
         <a href="/menu">Menu</a>
         <a href="#tentang">Tentang</a>
         <a href="#kontak">Kontak</a>
-        <a href="/pesanan">Pesanan Saya</a>
+        <a href="/orders">Pesanan Saya</a>
         <a href="/admin">Admin</a>
         <a class="btn primary" href="/menu">Pesan Sekarang</a>
       </nav>
@@ -33,22 +33,20 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1 class="title">Kopi Rahasia</h1>
-          <h2 class="subtitle">Rasakan Rahasia di Setiap Tegukan 🌀</h2>
+          <h2 class="subtitle">Rasakan Rahasia di Setiap Tegukan </h2>
           <p>Temukan pengalaman kopi autentik dengan biji pilihan, dipanggang sempurna dan disajikan dengan kasih sayang. Setiap cangkir adalah cerita tentang dedikasi kami pada kualitas terbaik.</p>
           <div class="hero-actions">
             <a class="btn primary" href="/menu">Pesan Sekarang</a>
             <a class="btn" href="/menu">Lihat Menu</a>
           </div>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="visual-card">
-            <svg width="120" height="120" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M6 8h10a0 0 0 0 1 0 0v6a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V8z" stroke="#fff" stroke-width="1.5" fill="rgba(255,255,255,0.15)"/>
-              <path d="M16 10h2a2 2 0 0 1 0 4h-2" stroke="#fff" stroke-width="1.5"/>
-              <circle cx="8" cy="5" r="1" fill="#fff"/>
-              <circle cx="12" cy="4" r="1" fill="#fff"/>
-              <circle cx="16" cy="5" r="1" fill="#fff"/>
-            </svg>
+        <div class="hero-visual" id="hero-visual">
+          <div class="visual-card hero-image-container">
+            <img id="hero-image" src="" alt="Kopi Rahasia" class="hero-image" style="display:none;" />
+            <div id="hero-placeholder" class="hero-placeholder">
+              <div class="placeholder-icon">🖼️</div>
+              <p>Upload gambar di Admin Panel</p>
+            </div>
           </div>
         </div>
       </div>
@@ -58,30 +56,30 @@
       <div class="container">
         <div class="section-head">
           <h3>Temukan Menu Favorit Anda</h3>
-          <p>Cari produk atau pilih kategori yang Anda inginkan</p>
-        </div>
-        <div class="searchbar">
-          <input id="search" type="text" placeholder="Cari kopi, makanan, atau minuman..." />
+          <p>Pilih kategori yang Anda inginkan</p>
         </div>
         <div class="features">
           <div class="feature">
             <div class="icon gold">☕</div>
             <h4>Kopi Premium</h4>
             <p>Berbagai pilihan kopi dari biji pilihan</p>
-            <a class="btn small" data-filter="kopi" href="/menu?category=kopi">Lihat Menu</a>
+            <a class="btn small" href="/menu?category=kopi">Lihat Menu</a>
           </div>
           <div class="feature">
             <div class="icon blue">🧊</div>
             <h4>Non-Kopi</h4>
             <p>Minuman segar dan menyehatkan</p>
-            <a class="btn small" data-filter="nonkopi" href="/menu?category=nonkopi">Lihat Menu</a>
+            <a class="btn small" href="/menu?category=nonkopi">Lihat Menu</a>
           </div>
           <div class="feature">
             <div class="icon green">🥐</div>
             <h4>Makanan</h4>
             <p>Makanan pendamping yang lezat</p>
-            <a class="btn small" data-filter="makanan" href="/menu?category=makanan">Lihat Menu</a>
+            <a class="btn small" href="/menu?category=makanan">Lihat Menu</a>
           </div>
+        </div>
+        <div style="text-align:center;margin-top:40px">
+          <a class="btn primary" href="/menu">Lihat Semua Menu</a>
         </div>
       </div>
     </section>
@@ -153,8 +151,8 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div class="brand">
-        <span class="logo" aria-hidden="true"></span>
+        <div class="brand">
+        <span class="logo" aria-hidden="true">☕</span>
         <span class="brand-text">Kopi Rahasia</span>
       </div>
       <div class="copyright">© 2024 Kopi Rahasia. Hak Cipta Dilindungi.</div>

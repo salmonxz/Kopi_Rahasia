@@ -57,6 +57,35 @@
         <h3>Pesanan Terbaru</h3>
         <div id="order-list" class="order-list"></div>
       </div>
+      <div class="section-block">
+        <h3>Pengaturan Hero Image</h3>
+        <div class="hero-upload-section">
+          <div class="upload-preview">
+            <div id="hero-preview" class="preview-box">
+              <img id="hero-preview-img" src="" alt="Preview" style="display:none;max-width:100%;max-height:300px;border-radius:12px;object-fit:contain" />
+              <div id="hero-preview-placeholder" class="preview-placeholder">
+                <div class="placeholder-icon">🖼️</div>
+                <p>Belum ada gambar</p>
+              </div>
+            </div>
+          </div>
+          <div class="upload-controls">
+            <div class="field">
+              <label>Upload Gambar Hero</label>
+              <input type="file" id="hero-upload" accept="image/*" />
+            </div>
+            <div class="field">
+              <label>Atau Masukkan URL Gambar</label>
+              <div class="input-row">
+                <input type="url" id="hero-url" placeholder="https://example.com/image.jpg" />
+                <button class="btn" id="hero-url-btn">Gunakan URL</button>
+              </div>
+            </div>
+            <button class="btn primary" id="hero-save">Simpan Gambar</button>
+            <button class="btn" id="hero-remove" style="display:none;">Hapus Gambar</button>
+          </div>
+        </div>
+      </div>
     </main>
   </div>
   <script src="/js/admin-dashboard.js"></script>
