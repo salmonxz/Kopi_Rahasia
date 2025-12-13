@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pesanan Saya • Kopi Rahasia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .orders-hero{background:linear-gradient(180deg,#7a441f,#5a311f);color:#fff;padding:40px 0;text-align:center}
+    .orders-hero h2{margin:0 0 6px}
+    .email-form{max-width:600px;margin:0 auto 32px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:0 10px 24px rgba(0,0,0,.06)}
+    .email-form h3{margin:0 0 16px;color:#5a311f}
+    .input-group{display:flex;gap:10px}
+    .input-group input{flex:1;padding:12px 16px;border:1px solid #edd9b5;border-radius:10px;outline:none;font-size:1rem}
+    .input-group input:focus{border-color:#e0c48e}
+    .input-group button{white-space:nowrap}
+    .orders-list{display:flex;flex-direction:column;gap:16px}
+    .order-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:0 10px 24px rgba(0,0,0,.06)}
+    .order-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #f3e2c5}
+    .order-code{font-weight:700;color:#5a311f;font-size:1.1rem}
+    .status-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-weight:600;font-size:.85rem}
+    .status-badge.pending{background:#fff6cc;color:#8a6d00;border:1px solid #f1d9a8}
+    .status-badge.confirmed{background:#e6ffea;color:#146b2e;border:1px solid #c3e6cb}
+    .status-badge.cancelled{background:#ffe8e8;color:#8a2e2e;border:1px solid #f5c6cb}
+    .order-meta{color:#7a6a61;margin-bottom:12px}
+    .order-items{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+    .order-item{display:flex;gap:12px;align-items:center;padding:12px;background:#fff9e9;border-radius:12px;border:1px solid #f3e2c5}
+    .item-img{width:80px;height:80px;border-radius:10px;overflow:hidden;background:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+    .item-img img{width:100%;height:100%;object-fit:cover}
+    .item-img .placeholder{width:100%;height:100%;background:linear-gradient(135deg,#fff6d0,#ffe3a1);display:flex;align-items:center;justify-content:center;font-size:24px}
+    .item-info{flex:1}
+    .item-name{font-weight:600;color:#5a311f;margin-bottom:4px}
+    .item-details{color:#7a6a61;font-size:.9rem}
+    .item-price{font-weight:700;color:#5a311f}
+    .order-notes{margin-top:12px;padding:12px;background:#fff4cf;border-radius:10px;border-left:3px solid #f0a500}
+    .order-notes strong{color:#5a311f;display:block;margin-bottom:6px}
+    .order-notes p{margin:0;color:#7a6a61}
+    .order-total{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:2px solid #f3e2c5;font-size:1.1rem;font-weight:700;color:#5a311f}
+    .empty-state{text-align:center;padding:48px 20px;color:#7a6a61}
+    .empty-state .icon{font-size:64px;margin-bottom:16px}
+    .error-message{background:#ffe8e8;color:#8a2e2e;padding:12px;border-radius:10px;margin-bottom:16px;border:1px solid #f5c6cb}
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/#beranda" class="brand">
+        <span class="logo" aria-hidden="true">☕</span>
+        <span class="brand-text">Kopi Rahasia</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/#beranda">Beranda</a>
+        <a href="/menu">Menu</a>
+        <a href="/#tentang">Tentang</a>
+        <a href="/#kontak">Kontak</a>
+        <a href="/orders">Pesanan Saya</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="orders-hero">
+    <div class="container">
+      <h2>Pesanan Saya</h2>
+      <p>Masukkan email Anda untuk melihat riwayat pesanan</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="email-form">
+        <h3>Cari Pesanan</h3>
+        <div class="input-group">
+          <input type="email" id="email-input" placeholder="Masukkan email Anda (contoh: a@a.com)" />
+          <button class="btn primary" id="search-btn">Cari Pesanan</button>
+        </div>
+      </div>
+
+      <div id="error-message" class="error-message hidden"></div>
+
+      <div id="orders-container">
+        <div class="empty-state">
+          <div class="icon">📦</div>
+          <p>Masukkan email Anda untuk melihat pesanan</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">☕</span>
+        <span class="brand-text">Kopi Rahasia</span>
+      </div>
+      <div class="copyright">© 2024 Kopi Rahasia. Hak Cipta Dilindungi.</div>
+    </div>
+  </footer>
+
+  <script src="/js/orders.js"></script>
+</body>
+</html>
+
