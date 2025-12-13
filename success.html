@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pesanan Berhasil • Kopi Rahasia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section class="section">
+    <div class="container center">
+      <div class="success-card">
+        <div class="success-icon">☕</div>
+        <h2>Pesanan Berhasil!</h2>
+        <p>Terima kasih telah memesan di Kopi Rahasia</p>
+        <div class="code-box">
+          <div>Nomor Pesanan:</div>
+          <div class="code" id="order-code">-</div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="index.html">Kembali ke Beranda</a>
+          <a class="btn" href="menu.html">Pesan Lagi</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    const p=new URLSearchParams(location.search);const code=p.get('code');if(code){document.getElementById('order-code').textContent=code}
+  </script>
+</body>
+</html>

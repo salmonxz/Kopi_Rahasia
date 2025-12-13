@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Form Pemesanan • Kopi Rahasia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html#beranda" class="brand">
+        <span class="logo" aria-hidden="true">☕</span>
+        <span class="brand-text">Kopi Rahasia</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#beranda">Beranda</a>
+        <a href="menu.html">Menu</a>
+        <a class="btn" href="#">Item <span class="badge" id="checkout-count">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="menu-hero">
+    <div class="container">
+      <h2>Formulir Pemesanan</h2>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container checkout-grid">
+      <form id="order-form" class="card-form">
+        <h3>Data Pelanggan</h3>
+        <div class="row2">
+          <div class="field"><label>Nama Lengkap *</label><input id="name" required placeholder="Nama Anda" /></div>
+          <div class="field"><label>Email *</label><input id="email" type="email" required placeholder="nama@email.com" /></div>
+        </div>
+        <div class="field"><label>Telepon *</label><input id="phone" required placeholder="08xxxxxxxxxx" /></div>
+        <h3>Jenis Pesanan</h3>
+        <div class="radio-group">
+          <label><input type="radio" name="orderType" value="dinein" checked /> Dine in</label>
+          <label><input type="radio" name="orderType" value="takeaway" /> Take Away</label>
+        </div>
+        <h3>Metode Pembayaran</h3>
+        <div class="radio-group">
+          <label><input type="radio" name="payment" value="tunai" checked /> Tunai</label>
+          <label><input type="radio" name="payment" value="transfer" /> Transfer Bank Indonesia</label>
+        </div>
+        <div id="transfer-section" class="hidden">
+          <div class="field"><label>Pilih Bank</label>
+            <select id="bank-select">
+              <option value="">Pilih Bank</option>
+              <option value="BCA">BCA</option>
+              <option value="BNI">BNI</option>
+              <option value="Mandiri">Mandiri</option>
+              <option value="DANA">DANA</option>
+              <option value="VA">Virtual Account</option>
+            </select>
+          </div>
+          <div id="account-box" class="bank-box hidden">
+            <div class="bank-row">
+              <div>
+                <div class="label-acc" id="acc-label">Nomor Rekening</div>
+                <div class="acc-number" id="acc-number">-</div>
+                <div class="acc-name">Nama penerima: Kopi Rahasia</div>
+              </div>
+              <button class="copy-btn" id="copy-acc">Salin Nomor</button>
+            </div>
+          </div>
+        </div>
+        <div class="field"><label>Catatan (Opsional)</label><textarea id="notes" placeholder="Permintaan khusus atau catatan lainnya"></textarea></div>
+        <button class="btn primary" type="submit">Konfirmasi Pesanan</button>
+      </form>
+
+      <aside class="summary">
+        <h3>Ringkasan Pesanan</h3>
+        <div id="sum-items"></div>
+        <div class="sum-footer">
+          <div class="row"><span>Subtotal</span><strong id="sum-sub">Rp 0</strong></div>
+          <div class="row"><span>Biaya layanan</span><strong id="sum-fee">Rp 0</strong></div>
+          <div class="row total"><span>Total</span><strong id="sum-total">Rp 0</strong></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">☕</span>
+        <span class="brand-text">Kopi Rahasia</span>
+      </div>
+      <div class="copyright">© 2024 Kopi Rahasia. Hak Cipta Dilindungi.</div>
+    </div>
+  </footer>
+
+  <script src="checkout.js"></script>
+</body>
+</html>
