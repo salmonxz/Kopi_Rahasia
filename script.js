@@ -1,0 +1,3 @@
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1){const el=document.querySelector(id);if(el){e.preventDefault();window.scrollTo({top:el.offsetTop-70,behavior:'smooth'})}}})})
+async function loadHeroImage(){try{const r=await fetch('/api/settings/heroImage');const data=await r.json();if(data.ok&&data.value&&data.value.trim()!==''){const img=document.getElementById('hero-image');const placeholder=document.getElementById('hero-placeholder');if(img&&placeholder){img.src=data.value;img.style.display='block';placeholder.style.display='none'}}}catch{}}
+loadHeroImage()
