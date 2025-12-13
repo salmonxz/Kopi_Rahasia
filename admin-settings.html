@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pengaturan • Kopi Rahasia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="brand"><span class="logo">☕</span><span class="brand-text">Kopi Rahasia</span></div>
+      <nav>
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/products">Produk</a>
+        <a href="/admin/orders">Pesanan</a>
+        <a href="/admin/transactions">Transaksi</a>
+        <a class="active" href="/admin/settings">Pengaturan</a>
+      </nav>
+    </aside>
+    <main class="admin-main">
+      <header class="admin-top">
+        <div class="admin-title">Pengaturan</div>
+        <a class="btn outline" href="/">Lihat Toko</a>
+      </header>
+      <div class="section-block">
+        <h3>Pengaturan Hero Image</h3>
+        <div class="hero-upload-section">
+          <div class="upload-preview">
+            <div id="hero-preview" class="preview-box">
+              <img id="hero-preview-img" src="" alt="Preview" style="display:none;max-width:100%;max-height:300px;border-radius:12px;object-fit:contain" />
+              <div id="hero-preview-placeholder" class="preview-placeholder">
+                <div class="placeholder-icon">🖼️</div>
+                <p>Belum ada gambar</p>
+              </div>
+            </div>
+          </div>
+          <div class="upload-controls">
+            <div class="field">
+              <label>Upload Gambar Hero</label>
+              <input type="file" id="hero-upload" accept="image/*" />
+            </div>
+            <div class="field">
+              <label>Atau Masukkan URL Gambar</label>
+              <div class="input-row">
+                <input type="url" id="hero-url" placeholder="https://example.com/image.jpg" />
+                <button class="btn" id="hero-url-btn">Gunakan URL</button>
+              </div>
+            </div>
+            <button class="btn primary" id="hero-save">Simpan Gambar</button>
+            <button class="btn" id="hero-remove" style="display:none;">Hapus Gambar</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="/js/admin-settings.js"></script>
+</body>
+</html>
+
+
+
+

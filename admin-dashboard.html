@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard Admin • Kopi Rahasia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="brand"><span class="logo">☕</span><span class="brand-text">Kopi Rahasia</span></div>
+      <nav>
+        <a class="active" href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/products">Produk</a>
+        <a href="/admin/orders">Pesanan</a>
+        <a href="/admin/transactions">Transaksi</a>
+        <a href="/admin/settings">Pengaturan</a>
+      </nav>
+    </aside>
+    <main class="admin-main">
+      <header class="admin-top">
+        <div class="admin-title">Dashboard Admin</div>
+        <a class="btn outline" href="/">Lihat Toko</a>
+      </header>
+      <div class="section-block">
+        <h3>Metrik Hari Ini</h3>
+        <div class="metric-grid">
+          <div class="metric-card tone1">
+            <div class="metric-head"><div class="metric-title">Total Pesanan Hari Ini</div><div class="metric-icon">🛒</div></div>
+            <div class="metric-value" id="m-orders">0</div>
+            <div class="metric-sub">Total pesanan</div>
+          </div>
+          <div class="metric-card tone2">
+            <div class="metric-head"><div class="metric-title">Item Terjual Hari Ini</div><div class="metric-icon">🧃</div></div>
+            <div class="metric-value" id="m-items">0</div>
+            <div class="metric-sub">Produk terjual hari ini</div>
+          </div>
+          <div class="metric-card tone3">
+            <div class="metric-head"><div class="metric-title">Pendapatan Hari Ini</div><div class="metric-icon">📈</div></div>
+            <div class="metric-value" id="m-revenue">Rp 0</div>
+            <div class="metric-sub">Total</div>
+          </div>
+        </div>
+      </div>
+      <div class="section-block">
+        <h3>Statistik Keseluruhan</h3>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-title">Total Pelanggan</div><div class="stat-value" id="s-customers">0</div></div>
+          <div class="stat-card"><div class="stat-title">Total Produk</div><div class="stat-value" id="s-products">0</div></div>
+          <div class="stat-card"><div class="stat-title">Pesanan Menunggu</div><div class="stat-value" id="s-pending">0</div></div>
+        </div>
+      </div>
+      <div class="section-block">
+        <h3>Pesanan Terbaru</h3>
+        <div id="order-list" class="order-list"></div>
+      </div>
+    </main>
+  </div>
+  <script src="/js/admin-dashboard.js"></script>
+</body>
+</html>

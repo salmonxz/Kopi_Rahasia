@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manajemen Pesanan • Kopi Rahasia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="data:," />
+  <meta name="robots" content="noindex" />
+  <style>
+    .orders-toolbar{display:flex;gap:12px;align-items:center;background:#fff9e9;border:1px solid var(--border);border-radius:12px;padding:12px}
+    .orders-list{display:flex;flex-direction:column;gap:12px}
+    .order-card{background:#fffaf0;border:1px solid var(--border);border-radius:12px;padding:12px}
+    .order-inner{background:#fff8e4;border:1px solid #f3e2c5;border-radius:12px;padding:16px}
+    .order-head{display:flex;align-items:center;gap:10px;color:#5a311f;font-weight:700}
+    .status-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid #f1d9a8;background:#fff3cf;color:#a56a12;font-weight:600;font-size:.85rem}
+    .order-meta{display:flex;align-items:center;gap:16px;color:#7a6a61}
+    .order-body{color:#7a4529}
+    .order-actions{display:flex;align-items:center;gap:12px}
+    .btn.success{background:#28c76f;color:#fff;border-color:transparent}
+    .btn.warn{background:#a8642a;color:#fff;border-color:transparent}
+    .btn.danger{background:#e74c3c;color:#fff;border-color:transparent}
+    .order-footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+    .detail-top{background:#fff4cf;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:16px}
+    .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;color:#7a6a61}
+    .detail-title{font-weight:700;color:#5a311f;margin-bottom:8px}
+    .info-box{background:#fff9e9;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:16px}
+    .items-box{background:#fff;border:1px solid var(--border);border-radius:12px;padding:0;margin-bottom:8px}
+    .item-row{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #f0e2c7}
+    .item-row:last-child{border-bottom:none}
+    .item-name{color:#5a311f;font-weight:600}
+    .item-sub{color:#7a6a61;font-size:.9rem}
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="brand"><span class="logo">☕</span><span class="brand-text">Kopi Rahasia</span></div>
+      <nav>
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/products">Produk</a>
+        <a class="active" href="/admin/orders">Pesanan</a>
+        <a href="/admin/transactions">Transaksi</a>
+        <a href="/admin/settings">Pengaturan</a>
+      </nav>
+    </aside>
+    <main class="admin-main">
+      <header class="admin-top">
+        <div class="admin-title">Manajemen Pesanan</div>
+        <a class="btn outline" href="/">Lihat Toko</a>
+      </header>
+      <div class="section-block">
+        <div class="orders-toolbar">
+          <select id="order-status">
+            <option value="all">Semua Status</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div id="orders" class="orders-list"></div>
+      </div>
+    </main>
+  </div>
+  <div id="order-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-label="Detail Pesanan">
+      <div class="modal-header">
+        <h3>Detail Pesanan</h3>
+        <button class="close" id="om-close" aria-label="Tutup">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-top">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div id="om-code"></div>
+            <div id="om-status"></div>
+          </div>
+          <div class="detail-grid">
+            <div>
+              <div>🗓️ <span id="om-date"></span></div>
+              <div>Metode Pembayaran<br/><strong id="om-method"></strong></div>
+            </div>
+            <div style="text-align:right">
+              <div>Total<br/><strong id="om-total"></strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="detail-title">Informasi Pelanggan</div>
+        <div class="info-box">
+          <div id="om-name"></div>
+          <div id="om-email"></div>
+          <div id="om-phone"></div>
+          <div id="om-type"></div>
+        </div>
+        <div class="detail-title">Item Pesanan</div>
+        <div id="om-items" class="items-box"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="om-cancel">Tutup</button>
+        <button class="btn warn" id="om-confirm">Konfirmasi</button>
+      </div>
+    </div>
+  </div>
+  <script src="/js/admin-orders.js"></script>
+</body>
+</html>
